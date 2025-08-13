@@ -32,16 +32,31 @@ class LoginViewController: UIViewController {
             self.navigateToHome()
         }
     }
+//    func navigateToHome() {
+//        let mainStoryboard = UIStoryboard(name: "Main", bundle: nil)
+//        let recipeHubVc = mainStoryboard.instantiateViewController(withIdentifier: "RecipeHubViewController")
+//        let homeNavController = UINavigationController(rootViewController: recipeHubVc)
+//        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+//           let window = windowScene.windows.first {
+//            window.rootViewController = homeNavController
+//            window.makeKeyAndVisible()
+//        }
+//                
+//    }
     func navigateToHome() {
-        let mainStoryboard = UIStoryboard(name: "Main", bundle: nil)
-        let recipeHubVc = mainStoryboard.instantiateViewController(withIdentifier: "RecipeHubViewController")
-        let homeNavController = UINavigationController(rootViewController: recipeHubVc)
+        // Get the SceneDelegate instance
+        guard let sceneDelegate = UIApplication.shared.connectedScenes
+            .first?.delegate as? SceneDelegate else { return }
+
+        // Use the helper function in SceneDelegate to create the TabBarController
+        let tabBarController = sceneDelegate.createTabBarController()
+        
+        // Set the tab bar controller as the root of the app's window
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
            let window = windowScene.windows.first {
-            window.rootViewController = homeNavController
+            window.rootViewController = tabBarController
             window.makeKeyAndVisible()
         }
-                
     }
     @IBAction func signupButtonTapped(_ sender: Any) {
         self.performSegue(withIdentifier: "showSignUp", sender: self)

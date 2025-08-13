@@ -61,16 +61,13 @@ class SignupViewController: UIViewController {
             }
         }
     }
-    
     func navigateToHome() {
-        let mainStoryboard = UIStoryboard(name: "Main", bundle: nil)
-        let recipeHubVC = mainStoryboard.instantiateViewController(withIdentifier: "RecipeHubViewController") as! RecipeHubViewController
-        
-        let homeNavController = UINavigationController(rootViewController: recipeHubVC)
-        
+        guard let sceneDelegate = UIApplication.shared.connectedScenes
+            .first?.delegate as? SceneDelegate else { return }
+        let tabBarController = sceneDelegate.createTabBarController()
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
            let window = windowScene.windows.first {
-            window.rootViewController = homeNavController
+            window.rootViewController = tabBarController
             window.makeKeyAndVisible()
         }
     }

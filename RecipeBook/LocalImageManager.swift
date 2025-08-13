@@ -42,6 +42,7 @@ class LocalImageManager {
     
     // Loads an image from the app's Documents directory
     func loadImageLocally(fileName: String) -> UIImage? {
+        print("loading image locally")
         guard let documentsDirectory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
             return nil
         }
@@ -49,6 +50,7 @@ class LocalImageManager {
         
         do {
             let imageData = try Data(contentsOf: fileURL)
+            print("image ready")
             return UIImage(data: imageData)
         } catch {
             print("Error loading image locally: \(error.localizedDescription)")
